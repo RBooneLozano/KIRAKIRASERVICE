@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIRA KIRA Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="background">
+    <div class="wave top-left"></div>
+    <div class="wave bottom-right"></div>
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✦</div>
+    <div class="sparkle s3">✦</div>
+
+    <div class="login-card">
+        <h1 class="title">
+            KIRA<br>KIRA
+            <span class="sub">キラキラ</span>
+        </h1>
+
+        <p class="welcome">¡Bienvenido De Vuelta!</p>
+
+        <div class="role-selector">
+            <button class="role-btn active" onclick="selectRole(this)">Administrador</button>
+            <button class="role-btn" onclick="selectRole(this)">Empleado</button>
+        </div>
+
+        <form onsubmit="return false;">
+            <div class="input-group">
+                <input type="text" placeholder="USUARIO" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="CONTRASEÑA" required>
+            </div>
+
+            <button type="submit" class="login-btn">ENTRAR</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function selectRole(button) {
+        // Quita la clase active de todos los botones
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        // La añade solo al que hiciste clic
+        button.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
