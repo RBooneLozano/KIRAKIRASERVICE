@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Bienvenido {{ usuario }}</h1>
+        <p>Tu rol es: <strong>{{ rol }}</strong></p>
+        <a href="/logout" class="logout-btn">Cerrar sesión</a>
+    </div>
+
+    {% if rol == "Administrador" %}
+
+    <div class="admin">
+        <h2>👑 Panel de Admin Único</h2>
+        <ul>
+            <li>Ver reportes generales</li>
+            <li>Crear usuarios</li>
+            <li>Configurar sistema</li>
+            <li>Ver ventas totales</li>
+        </ul>
+    </div>
+
+    {% endif %}
+
+
+    {% if rol == "Empleado" %}
+
+    <div class="empleado">
+        <h2>🛒 Panel de {{ usuario }}</h2>
+        <ul>
+            <li>Registrar venta</li>
+            <li>Ver mis ventas</li>
+            <li>Consultar inventario</li>
+        </ul>
+    </div>
+
+    {% endif %}
+</div>
+
+</body>
+</html>

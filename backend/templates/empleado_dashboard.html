@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kira Kira | Vendedor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='empleado_dashboard.css') }}">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__title">Kira Kira</div>
+        <div class="brand__sub">VENDEDOR</div>
+      </div>
+
+      <div class="who">
+        <div class="avatar">V</div>
+        <div class="who__meta">
+          <div class="who__name">{{ usuario }}</div>
+          <div class="who__desc">Caja / POS</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav__btn active" data-target="sec-pos">Vender (POS)</button>
+        <button class="nav__btn" data-target="sec-dia">Ventas del día</button>
+        <button class="nav__btn" data-target="sec-historial">Historial</button>
+        <button class="nav__btn" data-target="sec-devol">Devoluciones</button>
+        <button class="nav__btn" data-target="sec-clientes">Clientes</button>
+      </nav>
+
+      <a href="/logout" class="btn btn--ghost">Cerrar sesión</a>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="pageTitle" id="pageTitle">Vender (POS)</h1>
+          <p class="pageSub" id="pageSub">Escanear / buscar y cobrar</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn" type="button" onclick="alert('Abrir caja / corte')">Caja</button>
+          <button class="btn btn--primary" type="button" onclick="alert('Cobro rápido')">Cobrar</button>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <!-- POS -->
+        <section class="section active" id="sec-pos" data-title="Vender (POS)" data-sub="Escanear / buscar y cobrar">
+          <div class="pos">
+
+            <!-- Columna izquierda -->
+            <section class="panel">
+              <div class="panel__title">Buscar producto</div>
+
+              <div class="searchBar">
+                <input class="input input--big" placeholder="Código de barras o nombre..." />
+                <button class="btn btn--primary btn--big" type="button">Agregar</button>
+              </div>
+
+              <div class="panel__title" style="margin-top:14px;">Productos (ejemplo)</div>
+              <div class="table">
+                <div class="table__head">
+                  <div>Producto</div><div>Precio</div><div>Stock</div><div></div>
+                </div>
+
+                <div class="table__row">
+                  <div>Refresco 600ml</div><div>$18</div><div>24</div>
+                  <button class="miniBtn" type="button">+</button>
+                </div>
+
+                <div class="table__row">
+                  <div>Sabritas</div><div>$22</div><div>10</div>
+                  <button class="miniBtn" type="button">+</button>
+                </div>
+
+                <div class="table__row">
+                  <div>Chicle</div><div>$5</div><div>50</div>
+                  <button class="miniBtn" type="button">+</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Columna derecha -->
+            <section class="panel">
+              <div class="panel__title">Carrito</div>
+
+              <div class="cart">
+                <div class="cart__row">
+                  <div class="cart__name">Refresco 600ml</div>
+                  <div class="qty">
+                    <button class="qty__btn" type="button">−</button>
+                    <div class="qty__num">1</div>
+                    <button class="qty__btn" type="button">+</button>
+                  </div>
+                  <div class="cart__price">$18.00</div>
+                </div>
+
+                <div class="cart__row">
+                  <div class="cart__name">Sabritas</div>
+                  <div class="qty">
+                    <button class="qty__btn" type="button">−</button>
+                    <div class="qty__num">1</div>
+                    <button class="qty__btn" type="button">+</button>
+                  </div>
+                  <div class="cart__price">$22.00</div>
+                </div>
+              </div>
+
+              <div class="summary">
+                <div class="summary__line">
+                  <span>Subtotal</span><strong>$40.00</strong>
+                </div>
+                <div class="summary__line">
+                  <span>Descuento</span><strong>$0.00</strong>
+                </div>
+                <div class="summary__line summary__total">
+                  <span>Total</span><strong>$40.00</strong>
+                </div>
+
+                <div class="payGrid">
+                  <button class="btn btn--big" type="button">Efectivo</button>
+                  <button class="btn btn--big" type="button">Tarjeta</button>
+                  <button class="btn btn--big" type="button">Transfer</button>
+                  <button class="btn btn--primary btn--big" type="button">Cobrar</button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </section>
+
+        <!-- Ventas del día -->
+        <section class="section" id="sec-dia" data-title="Ventas del día" data-sub="Resumen rápido">
+          <div class="grid grid--cards">
+            <article class="card">
+              <div class="kpi__label">Total vendido</div>
+              <div class="kpi__value">$0.00</div>
+              <div class="kpi__hint">Suma del día</div>
+            </article>
+            <article class="card">
+              <div class="kpi__label">Tickets</div>
+              <div class="kpi__value">0</div>
+              <div class="kpi__hint">Cantidad de ventas</div>
+            </article>
+            <article class="card">
+              <div class="kpi__label">Efectivo</div>
+              <div class="kpi__value">$0.00</div>
+              <div class="kpi__hint">Cobros en efectivo</div>
+            </article>
+            <article class="card">
+              <div class="kpi__label">Tarjeta</div>
+              <div class="kpi__value">$0.00</div>
+              <div class="kpi__hint">Cobros con tarjeta</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Historial -->
+        <section class="section" id="sec-historial" data-title="Historial" data-sub="Ventas anteriores">
+          <article class="panel">
+            <div class="panel__title">Historial</div>
+            <div class="tableHint">Tabla: fecha, folio, total, método, estatus.</div>
+          </article>
+        </section>
+
+        <!-- Devoluciones -->
+        <section class="section" id="sec-devol" data-title="Devoluciones" data-sub="Buscar ticket y devolver">
+          <article class="panel">
+            <div class="panel__title">Devolución</div>
+            <div class="searchBar">
+              <input class="input input--big" placeholder="Folio / Ticket ID..." />
+              <button class="btn btn--primary btn--big" type="button">Buscar</button>
+            </div>
+            <div class="row row--wrap" style="margin-top:12px;">
+              <button class="btn btn--big" type="button">Quitar producto</button>
+              <button class="btn btn--primary btn--big" type="button">Confirmar devolución</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Clientes -->
+        <section class="section" id="sec-clientes" data-title="Clientes" data-sub="Consulta y búsqueda">
+          <article class="panel">
+            <div class="panel__title">Clientes</div>
+            <div class="searchBar">
+              <input class="input input--big" placeholder="Nombre o teléfono..." />
+              <button class="btn btn--primary btn--big" type="button">Buscar</button>
+            </div>
+          </article>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const buttons = [...nav.querySelectorAll("button")];
+    const sections = [...document.querySelectorAll(".section")];
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSub = document.getElementById("pageSub");
+
+    function setActive(targetId){
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
+      sections.forEach(s => s.classList.toggle("active", s.id === targetId));
+
+      const sec = document.getElementById(targetId);
+      pageTitle.textContent = sec?.dataset?.title || "Panel";
+      pageSub.textContent = sec?.dataset?.sub || "";
+    }
+
+    nav.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if(!btn) return;
+      setActive(btn.dataset.target);
+    });
+  </script>
+</body>
+</html>

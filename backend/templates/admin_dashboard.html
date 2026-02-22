@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KIRA KIRA | Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__title">Kira Kira</div>
+        <div class="brand__sub">ADMIN</div>
+      </div>
+
+      <div class="who">
+        <div class="avatar">A</div>
+        <div class="who__meta">
+          <div class="who__name">{{ usuario }}</div>
+          <div class="who__desc">Panel de control</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav__btn active" data-target="sec-admin">Admin</button>
+        <button class="nav__btn" data-target="sec-almacen">Almacén</button>
+        <button class="nav__btn" data-target="sec-ventas">Ventas</button>
+        <button class="nav__btn" data-target="sec-reporte">Reporte de ventas</button>
+        <button class="nav__btn" data-target="sec-agregar">Agregar productos</button>
+        <button class="nav__btn" data-target="sec-balance">Balance general</button>
+        <button class="nav__btn" data-target="sec-costos">Costos operativos</button>
+      </nav>
+
+      <a href="/logout" class="btn btn--ghost">Cerrar sesión</a>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="pageTitle" id="pageTitle">Admin</h1>
+          <p class="pageSub" id="pageSub">Resumen general</p>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="btn" type="button" onclick="alert('Acción rápida')">Acción</button>
+          <button class="btn btn--primary" type="button" onclick="alert('Crear algo')">Nuevo</button>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <section class="section active" id="sec-admin" data-title="Admin" data-sub="Resumen general">
+          <div class="grid grid--cards">
+            <article class="card">
+              <div class="card__kpi">
+                <div class="kpi__label">Ventas hoy</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="kpi__hint">Tickets, promedio, método de pago</div>
+            </article>
+
+            <article class="card">
+              <div class="card__kpi">
+                <div class="kpi__label">Productos bajos</div>
+                <div class="kpi__value">0</div>
+              </div>
+              <div class="kpi__hint">Alertas de inventario</div>
+            </article>
+
+            <article class="card">
+              <div class="card__kpi">
+                <div class="kpi__label">Balance mes</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="kpi__hint">Ingresos - costos - operativos</div>
+            </article>
+
+            <article class="card">
+              <div class="card__kpi">
+                <div class="kpi__label">Accesos</div>
+                <div class="kpi__value">Rápidos</div>
+              </div>
+              <div class="kpi__hint">Ir a tareas frecuentes</div>
+              <div class="row row--wrap" style="margin-top:12px;">
+                <button class="btn btn--primary" type="button" onclick="goTo('sec-agregar')">Agregar producto</button>
+                <button class="btn" type="button" onclick="goTo('sec-reporte')">Ver reporte</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid--two">
+            <article class="panel">
+              <div class="panel__title">Últimas ventas</div>
+              <div class="tableHint">Aquí conectas tabla real (folio, hora, total, usuario).</div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">Alertas</div>
+              <ul class="list">
+                <li>Stock bajo: 0</li>
+                <li>Costos operativos pendientes: 0</li>
+                <li>Revisar corte: pendiente</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="sec-almacen" data-title="Almacén" data-sub="Inventario y existencias">
+          <article class="panel">
+            <div class="panel__title">Inventario</div>
+            <div class="tableHint">Tabla: producto, stock, costo, precio, categoría, proveedor.</div>
+          </article>
+        </section>
+
+        <section class="section" id="sec-ventas" data-title="Ventas" data-sub="Gestión y consultas">
+          <article class="panel">
+            <div class="panel__title">Ventas</div>
+            <div class="tableHint">Tabla: fecha, folio, total, método de pago, vendedor.</div>
+          </article>
+        </section>
+
+        <section class="section" id="sec-reporte" data-title="Reporte de ventas" data-sub="Filtros + exportación">
+          <div class="grid grid--two">
+            <article class="panel">
+              <div class="panel__title">Filtros</div>
+              <div class="formGrid">
+                <label class="field">
+                  <span>Desde</span>
+                  <input class="input" type="date">
+                </label>
+                <label class="field">
+                  <span>Hasta</span>
+                  <input class="input" type="date">
+                </label>
+                <label class="field">
+                  <span>Usuario</span>
+                  <input class="input" placeholder="admin / ventas">
+                </label>
+                <label class="field">
+                  <span>Método</span>
+                  <select class="input">
+                    <option>Efectivo</option>
+                    <option>Tarjeta</option>
+                    <option>Transferencia</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row row--wrap" style="margin-top:12px;">
+                <button class="btn btn--primary" type="button">Aplicar</button>
+                <button class="btn" type="button">Limpiar</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">Exportar</div>
+              <div class="row row--wrap">
+                <button class="btn" type="button">Excel</button>
+                <button class="btn" type="button">PDF</button>
+                <button class="btn btn--primary" type="button">Imprimir</button>
+              </div>
+              <div class="tableHint" style="margin-top:12px;">Conecta a tu backend para generar archivos.</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="sec-agregar" data-title="Agregar productos" data-sub="Alta rápida">
+          <article class="panel">
+            <div class="panel__title">Nuevo producto</div>
+
+            <div class="formGrid formGrid--3">
+              <label class="field">
+                <span>Nombre</span>
+                <input class="input" placeholder="Ej. Galletas...">
+              </label>
+              <label class="field">
+                <span>SKU / Código</span>
+                <input class="input" placeholder="750...">
+              </label>
+              <label class="field">
+                <span>Categoría</span>
+                <input class="input" placeholder="Dulces">
+              </label>
+
+              <label class="field">
+                <span>Costo</span>
+                <input class="input" type="number" step="0.01" placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Precio</span>
+                <input class="input" type="number" step="0.01" placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Stock</span>
+                <input class="input" type="number" placeholder="0">
+              </label>
+            </div>
+
+            <div class="row row--wrap" style="margin-top:12px;">
+              <button class="btn btn--primary" type="button">Guardar</button>
+              <button class="btn" type="button">Cancelar</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="section" id="sec-balance" data-title="Balance general" data-sub="Ingresos vs egresos">
+          <article class="panel">
+            <div class="panel__title">Balance</div>
+            <div class="grid grid--cards">
+              <div class="card">
+                <div class="kpi__label">Ingresos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Costos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Operativos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Utilidad</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section" id="sec-costos" data-title="Costos operativos" data-sub="Renta, luz, sueldos, etc.">
+          <article class="panel">
+            <div class="panel__title">Registrar costo</div>
+            <div class="formGrid">
+              <label class="field">
+                <span>Concepto</span>
+                <input class="input" placeholder="Renta">
+              </label>
+              <label class="field">
+                <span>Monto</span>
+                <input class="input" type="number" step="0.01" placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Fecha</span>
+                <input class="input" type="date">
+              </label>
+              <label class="field">
+                <span>Notas</span>
+                <input class="input" placeholder="Opcional">
+              </label>
+            </div>
+            <div class="row row--wrap" style="margin-top:12px;">
+              <button class="btn btn--primary" type="button">Guardar</button>
+              <button class="btn" type="button">Ver lista</button>
+            </div>
+          </article>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const buttons = [...nav.querySelectorAll("button")];
+    const sections = [...document.querySelectorAll(".section")];
+
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSub = document.getElementById("pageSub");
+
+    function setActive(targetId){
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
+      sections.forEach(s => s.classList.toggle("active", s.id === targetId));
+
+      const sec = document.getElementById(targetId);
+      pageTitle.textContent = sec?.dataset?.title || "Panel";
+      pageSub.textContent = sec?.dataset?.sub || "";
+    }
+
+    function goTo(targetId){ setActive(targetId); }
+    window.goTo = goTo;
+
+    nav.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if(!btn) return;
+      setActive(btn.dataset.target);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Configuración General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #b8d8d8;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- HEADER --- */
+
+.header {
+    background-color: #7cc0be;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #2f4f4f;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 16px;
+    color: #2f4f4f;
+    margin-bottom: 20px;
+}
+
+.header strong {
+    font-weight: 700;
+}
+
+/* --- BOTÓN LOGOUT --- */
+
+.logout-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #2f4f4f;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #1e3636;
+    transform: scale(1.05);
+}
+
+/* --- PANELES --- */
+
+.admin,
+.empleado {
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin {
+    background-color: #ffe0f0;
+}
+
+.empleado {
+    background-color: #e0f7ff;
+}
+
+.admin h2,
+.empleado h2 {
+    font-size: 24px;
+    color: #2f4f4f;
+    margin-bottom: 15px;
+}
+
+.admin ul,
+.empleado ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.admin li,
+.empleado li {
+    font-size: 15px;
+    color: #2f4f4f;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.admin li:before,
+.empleado li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: #2f4f4f;
+}
