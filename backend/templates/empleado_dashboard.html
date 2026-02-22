@@ -30,11 +30,9 @@
       </div>
 
       <nav class="nav" id="nav">
-        <button class="nav__btn active" data-target="sec-pos">Vender (POS)</button>
-        <button class="nav__btn" data-target="sec-dia">Ventas del día</button>
-        <button class="nav__btn" data-target="sec-historial">Historial</button>
-        <button class="nav__btn" data-target="sec-devol">Devoluciones</button>
-        <button class="nav__btn" data-target="sec-clientes">Clientes</button>
+        <button class="nav__btn active" data-target="sec-pos">Caja</button>
+        <button class="nav__btn" data-target="sec-dia">Tickets / Ventas del día</button>
+        <button class="nav__btn" data-target="sec-gastos">Gastos de caja</button>
       </nav>
 
       <a href="/logout" class="btn btn--ghost">Cerrar sesión</a>
@@ -43,7 +41,7 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <h1 class="pageTitle" id="pageTitle">Vender (POS)</h1>
+          <h1 class="pageTitle" id="pageTitle">Caja</h1>
           <p class="pageSub" id="pageSub">Escanear / buscar y cobrar</p>
         </div>
         <div class="topbar__actions">
@@ -54,8 +52,8 @@
 
       <section class="content">
 
-        <!-- POS -->
-        <section class="section active" id="sec-pos" data-title="Vender (POS)" data-sub="Escanear / buscar y cobrar">
+        <!-- CAJA / POS -->
+        <section class="section active" id="sec-pos" data-title="Caja" data-sub="Escanear / buscar y cobrar">
           <div class="pos">
 
             <!-- Columna izquierda -->
@@ -139,8 +137,8 @@
           </div>
         </section>
 
-        <!-- Ventas del día -->
-        <section class="section" id="sec-dia" data-title="Ventas del día" data-sub="Resumen rápido">
+        <!-- TICKETS / VENTAS DEL DÍA -->
+        <section class="section" id="sec-dia" data-title="Tickets / Ventas del día" data-sub="Resumen rápido">
           <div class="grid grid--cards">
             <article class="card">
               <div class="kpi__label">Total vendido</div>
@@ -163,39 +161,32 @@
               <div class="kpi__hint">Cobros con tarjeta</div>
             </article>
           </div>
-        </section>
 
-        <!-- Historial -->
-        <section class="section" id="sec-historial" data-title="Historial" data-sub="Ventas anteriores">
-          <article class="panel">
-            <div class="panel__title">Historial</div>
-            <div class="tableHint">Tabla: fecha, folio, total, método, estatus.</div>
+          <article class="panel" style="margin-top:14px;">
+            <div class="panel__title">Listado del día</div>
+            <div class="tableHint">Aquí conectas tabla real: folio, hora, total, método, estatus.</div>
           </article>
         </section>
 
-        <!-- Devoluciones -->
-        <section class="section" id="sec-devol" data-title="Devoluciones" data-sub="Buscar ticket y devolver">
+        <!-- GASTOS DE CAJA -->
+        <section class="section" id="sec-gastos" data-title="Gastos de caja" data-sub="Registrar egresos rápidos">
           <article class="panel">
-            <div class="panel__title">Devolución</div>
-            <div class="searchBar">
-              <input class="input input--big" placeholder="Folio / Ticket ID..." />
-              <button class="btn btn--primary btn--big" type="button">Buscar</button>
+            <div class="panel__title">Nuevo gasto</div>
+
+            <div class="gastoBar">
+              <input class="input input--big" placeholder="Concepto (ej. bolsas, hielo, cambio...)" />
+              <input class="input input--big" type="number" step="0.01" placeholder="Monto" />
+              <button class="btn btn--primary btn--big" type="button">Guardar</button>
             </div>
-            <div class="row row--wrap" style="margin-top:12px;">
-              <button class="btn btn--big" type="button">Quitar producto</button>
-              <button class="btn btn--primary btn--big" type="button">Confirmar devolución</button>
+
+            <div class="tableHint" style="margin-top:12px;">
+              Aquí después conectas a tu tabla <b>gastos_caja</b>.
             </div>
           </article>
-        </section>
 
-        <!-- Clientes -->
-        <section class="section" id="sec-clientes" data-title="Clientes" data-sub="Consulta y búsqueda">
-          <article class="panel">
-            <div class="panel__title">Clientes</div>
-            <div class="searchBar">
-              <input class="input input--big" placeholder="Nombre o teléfono..." />
-              <button class="btn btn--primary btn--big" type="button">Buscar</button>
-            </div>
+          <article class="panel" style="margin-top:14px;">
+            <div class="panel__title">Últimos gastos</div>
+            <div class="tableHint">Tabla: hora, concepto, monto, usuario.</div>
           </article>
         </section>
 
@@ -207,6 +198,7 @@
     const nav = document.getElementById("nav");
     const buttons = [...nav.querySelectorAll("button")];
     const sections = [...document.querySelectorAll(".section")];
+
     const pageTitle = document.getElementById("pageTitle");
     const pageSub = document.getElementById("pageSub");
 

@@ -30,13 +30,13 @@
       </div>
 
       <nav class="nav" id="nav">
-        <button class="nav__btn active" data-target="sec-admin">Admin</button>
+        <button class="nav__btn active" data-target="sec-dashboard">Dashboard</button>
         <button class="nav__btn" data-target="sec-almacen">Almacén</button>
-        <button class="nav__btn" data-target="sec-ventas">Ventas</button>
-        <button class="nav__btn" data-target="sec-reporte">Reporte de ventas</button>
-        <button class="nav__btn" data-target="sec-agregar">Agregar productos</button>
-        <button class="nav__btn" data-target="sec-balance">Balance general</button>
+        <button class="nav__btn" data-target="sec-productos">Productos (agregar/editar)</button>
+        <button class="nav__btn" data-target="sec-ventas">Ventas (historial)</button>
+        <button class="nav__btn" data-target="sec-reportes">Reportes</button>
         <button class="nav__btn" data-target="sec-costos">Costos operativos</button>
+        <button class="nav__btn" data-target="sec-balance">Balance / Corte</button>
       </nav>
 
       <a href="/logout" class="btn btn--ghost">Cerrar sesión</a>
@@ -45,7 +45,7 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <h1 class="pageTitle" id="pageTitle">Admin</h1>
+          <h1 class="pageTitle" id="pageTitle">Dashboard</h1>
           <p class="pageSub" id="pageSub">Resumen general</p>
         </div>
 
@@ -57,7 +57,8 @@
 
       <section class="content">
 
-        <section class="section active" id="sec-admin" data-title="Admin" data-sub="Resumen general">
+        <!-- DASHBOARD -->
+        <section class="section active" id="sec-dashboard" data-title="Dashboard" data-sub="Resumen general">
           <div class="grid grid--cards">
             <article class="card">
               <div class="card__kpi">
@@ -90,8 +91,8 @@
               </div>
               <div class="kpi__hint">Ir a tareas frecuentes</div>
               <div class="row row--wrap" style="margin-top:12px;">
-                <button class="btn btn--primary" type="button" onclick="goTo('sec-agregar')">Agregar producto</button>
-                <button class="btn" type="button" onclick="goTo('sec-reporte')">Ver reporte</button>
+                <button class="btn btn--primary" type="button" onclick="goTo('sec-productos')">Productos</button>
+                <button class="btn" type="button" onclick="goTo('sec-reportes')">Reportes</button>
               </div>
             </article>
           </div>
@@ -113,6 +114,7 @@
           </div>
         </section>
 
+        <!-- ALMACÉN -->
         <section class="section" id="sec-almacen" data-title="Almacén" data-sub="Inventario y existencias">
           <article class="panel">
             <div class="panel__title">Inventario</div>
@@ -120,14 +122,58 @@
           </article>
         </section>
 
-        <section class="section" id="sec-ventas" data-title="Ventas" data-sub="Gestión y consultas">
+        <!-- PRODUCTOS -->
+        <section class="section" id="sec-productos" data-title="Productos" data-sub="Agregar / editar productos">
+          <article class="panel">
+            <div class="panel__title">Nuevo producto</div>
+
+            <div class="formGrid formGrid--3">
+              <label class="field">
+                <span>Nombre</span>
+                <input class="input" placeholder="Ej. Galletas...">
+              </label>
+              <label class="field">
+                <span>SKU / Código</span>
+                <input class="input" placeholder="750...">
+              </label>
+              <label class="field">
+                <span>Categoría</span>
+                <input class="input" placeholder="Dulces">
+              </label>
+
+              <label class="field">
+                <span>Costo</span>
+                <input class="input" type="number" step="0.01" placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Precio</span>
+                <input class="input" type="number" step="0.01" placeholder="0.00">
+              </label>
+              <label class="field">
+                <span>Stock</span>
+                <input class="input" type="number" placeholder="0">
+              </label>
+            </div>
+
+            <div class="row row--wrap" style="margin-top:12px;">
+              <button class="btn btn--primary" type="button">Guardar</button>
+              <button class="btn" type="button">Cancelar</button>
+            </div>
+
+            <div class="tableHint" style="margin-top:14px;">Después aquí puedes meter tabla de edición/listado.</div>
+          </article>
+        </section>
+
+        <!-- VENTAS HISTORIAL -->
+        <section class="section" id="sec-ventas" data-title="Ventas (historial)" data-sub="Gestión y consultas">
           <article class="panel">
             <div class="panel__title">Ventas</div>
             <div class="tableHint">Tabla: fecha, folio, total, método de pago, vendedor.</div>
           </article>
         </section>
 
-        <section class="section" id="sec-reporte" data-title="Reporte de ventas" data-sub="Filtros + exportación">
+        <!-- REPORTES -->
+        <section class="section" id="sec-reportes" data-title="Reportes" data-sub="Filtros + exportación">
           <div class="grid grid--two">
             <article class="panel">
               <div class="panel__title">Filtros</div>
@@ -171,69 +217,7 @@
           </div>
         </section>
 
-        <section class="section" id="sec-agregar" data-title="Agregar productos" data-sub="Alta rápida">
-          <article class="panel">
-            <div class="panel__title">Nuevo producto</div>
-
-            <div class="formGrid formGrid--3">
-              <label class="field">
-                <span>Nombre</span>
-                <input class="input" placeholder="Ej. Galletas...">
-              </label>
-              <label class="field">
-                <span>SKU / Código</span>
-                <input class="input" placeholder="750...">
-              </label>
-              <label class="field">
-                <span>Categoría</span>
-                <input class="input" placeholder="Dulces">
-              </label>
-
-              <label class="field">
-                <span>Costo</span>
-                <input class="input" type="number" step="0.01" placeholder="0.00">
-              </label>
-              <label class="field">
-                <span>Precio</span>
-                <input class="input" type="number" step="0.01" placeholder="0.00">
-              </label>
-              <label class="field">
-                <span>Stock</span>
-                <input class="input" type="number" placeholder="0">
-              </label>
-            </div>
-
-            <div class="row row--wrap" style="margin-top:12px;">
-              <button class="btn btn--primary" type="button">Guardar</button>
-              <button class="btn" type="button">Cancelar</button>
-            </div>
-          </article>
-        </section>
-
-        <section class="section" id="sec-balance" data-title="Balance general" data-sub="Ingresos vs egresos">
-          <article class="panel">
-            <div class="panel__title">Balance</div>
-            <div class="grid grid--cards">
-              <div class="card">
-                <div class="kpi__label">Ingresos</div>
-                <div class="kpi__value">$0.00</div>
-              </div>
-              <div class="card">
-                <div class="kpi__label">Costos</div>
-                <div class="kpi__value">$0.00</div>
-              </div>
-              <div class="card">
-                <div class="kpi__label">Operativos</div>
-                <div class="kpi__value">$0.00</div>
-              </div>
-              <div class="card">
-                <div class="kpi__label">Utilidad</div>
-                <div class="kpi__value">$0.00</div>
-              </div>
-            </div>
-          </article>
-        </section>
-
+        <!-- COSTOS OPERATIVOS -->
         <section class="section" id="sec-costos" data-title="Costos operativos" data-sub="Renta, luz, sueldos, etc.">
           <article class="panel">
             <div class="panel__title">Registrar costo</div>
@@ -259,6 +243,32 @@
               <button class="btn btn--primary" type="button">Guardar</button>
               <button class="btn" type="button">Ver lista</button>
             </div>
+          </article>
+        </section>
+
+        <!-- BALANCE / CORTE -->
+        <section class="section" id="sec-balance" data-title="Balance / Corte" data-sub="Ingresos vs egresos">
+          <article class="panel">
+            <div class="panel__title">Balance</div>
+            <div class="grid grid--cards">
+              <div class="card">
+                <div class="kpi__label">Ingresos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Costos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Operativos</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+              <div class="card">
+                <div class="kpi__label">Utilidad</div>
+                <div class="kpi__value">$0.00</div>
+              </div>
+            </div>
+            <div class="tableHint" style="margin-top:12px;">Aquí luego metes corte diario / mensual.</div>
           </article>
         </section>
 
