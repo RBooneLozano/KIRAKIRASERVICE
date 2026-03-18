@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -8,10 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
 
-    <!-- Color dinámico desde la base de datos -->
     <style>
         :root {
             --color-primario: {{ color_primario }};
@@ -23,47 +22,39 @@
 <div class="background">
     <div class="wave top-left"></div>
     <div class="wave bottom-right"></div>
-    <div class="sparkle s1">✦</div>
-    <div class="sparkle s2">✦</div>
-    <div class="sparkle s3">✦</div>
+    <div class="sparkle s1">*</div>
+    <div class="sparkle s2">*</div>
+    <div class="sparkle s3">*</div>
 
     <div class="login-card">
         <h1 class="title">
             {{ empresa_nombre }}
-            <span class="sub">キラキラ</span>
+            <span class="sub">KIRAKIRA</span>
         </h1>
 
-        <p class="welcome">¡Bienvenido De Vuelta!</p>
+        <p class="welcome">Bienvenido de vuelta</p>
 
-        <!-- 🔥 IMPORTANTE: SIN action="/" -->
         <form method="POST">
-            <div class="role-selector">
-                <button type="button" class="role-btn active" onclick="selectRole(this, 'Administrador')">Administrador</button>
-                <button type="button" class="role-btn" onclick="selectRole(this, 'Empleado')">Empleado</button>
-            </div>
+            <div class="role-selector" role="radiogroup" aria-label="Rol de acceso">
+                <input class="role-input" type="radio" name="rol" id="rol-admin" value="Administrador" checked>
+                <label class="role-btn" for="rol-admin">Administrador</label>
 
-            <input type="hidden" name="rol" id="rolSeleccionado" value="Administrador">
+                <input class="role-input" type="radio" name="rol" id="rol-empleado" value="Empleado">
+                <label class="role-btn" for="rol-empleado">Empleado</label>
+            </div>
 
             <div class="input-group">
                 <input type="text" name="usuario" placeholder="USUARIO" required>
             </div>
 
             <div class="input-group">
-                <input type="password" name="password" placeholder="CONTRASEÑA" required>
+                <input type="password" name="password" placeholder="CONTRASENA" required>
             </div>
 
             <button type="submit" class="login-btn">ENTRAR</button>
         </form>
     </div>
 </div>
-
-<script>
-function selectRole(button, rol) {
-    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
-    button.classList.add('active');
-    document.getElementById("rolSeleccionado").value = rol;
-}
-</script>
 
 </body>
 </html>

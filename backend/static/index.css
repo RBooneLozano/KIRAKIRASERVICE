@@ -1,4 +1,4 @@
-/* Configuración General */
+﻿/* General */
 * {
     margin: 0;
     padding: 0;
@@ -8,7 +8,7 @@
 
 body {
     height: 100vh;
-    background-color: #b8d8d8; /* Color menta claro del fondo */
+    background-color: #b8d8d8;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,12 +24,11 @@ body {
     position: relative;
 }
 
-/* --- DECORACIONES (Tiras y Estrellas) --- */
-
+/* Decorative shapes */
 .wave {
     position: absolute;
     background: rgba(255, 255, 255, 0.25);
-    border-radius: 43% 57% 41% 59% / 56% 45% 55% 44%; /* Forma de onda orgánica */
+    border-radius: 43% 57% 41% 59% / 56% 45% 55% 44%;
     z-index: 0;
 }
 
@@ -54,29 +53,28 @@ body {
     color: white;
     z-index: 0;
     opacity: 0.7;
-    filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
 }
 
 .s1 { top: 15%; left: 8%; font-size: 50px; }
 .s2 { bottom: 20%; right: 10%; font-size: 30px; }
 .s3 { top: 40%; right: 5%; font-size: 20px; }
 
-/* --- TARJETA DE LOGIN --- */
-
+/* Login card */
 .login-card {
-    background: #7cc0be; /* Color verde menta de la tarjeta */
+    background: #7cc0be;
     width: 400px;
     padding: 50px 40px;
     border-radius: 30px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
     position: relative;
     z-index: 10;
 }
 
 .title {
     font-size: 42px;
-    color: #2f4f4f; /* Gris muy oscuro */
+    color: #2f4f4f;
     font-weight: 800;
     line-height: 0.9;
     margin-bottom: 5px;
@@ -97,35 +95,42 @@ body {
     font-size: 15px;
 }
 
-/* --- SELECTOR DE ROLES --- */
-
+/* Role selector */
 .role-selector {
     display: flex;
     gap: 12px;
     margin-bottom: 25px;
 }
 
+.role-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .role-btn {
     flex: 1;
+    display: block;
+    text-align: center;
     padding: 12px;
     border-radius: 20px;
     border: none;
-    background: #a7d4d3; /* Tono claro (inactivo) */
+    background: #a7d4d3;
     color: #2f4f4f;
     cursor: pointer;
     font-weight: 700;
     font-size: 13px;
+    user-select: none;
     transition: all 0.3s ease;
 }
 
-.role-btn.active {
-    background: #5a9c9a; /* Tono más oscuro como pediste */
+.role-input:checked + .role-btn {
+    background: #5a9c9a;
     color: white;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-/* --- INPUTS --- */
-
+/* Inputs */
 .input-group {
     margin-bottom: 15px;
 }
@@ -148,8 +153,7 @@ input::placeholder {
     font-size: 12px;
 }
 
-/* --- BOTÓN ENTRAR --- */
-
+/* Submit button */
 .login-btn {
     margin-top: 25px;
     width: 65%;

@@ -39,6 +39,11 @@ def rol_canonico(rol_bd):
     return rol_bd
 
 
+def normalizar_usuario(usuario):
+    # Permite login con mayusculas/minusculas y espacios accidentales
+    return "".join((usuario or "").split()).lower()
+
+
 @app.route("/")
 def home():
     return redirect(url_for("login"))
@@ -50,12 +55,12 @@ def login():
     COLOR_PRIMARIO = "#FF6B6B"
 
     if request.method == "POST":
-        usuario_ingresado = request.form.get("usuario")
-        password_ingresado = request.form.get("password")
+        usuario_ingresado = normalizar_usuario(request.form.get("usuario"))
+        password_ingresado = request.form.get("password") or ""
         rol_seleccionado = request.form.get("rol")
         roles_validos = roles_en_bd(rol_seleccionado)
 
-        if not roles_validos:
+        if not usuario_ingresado or not password_ingresado or not roles_validos:
             return "Usuario incorrecto o rol no valido"
 
         conexion = conectar_bd()
@@ -66,7 +71,7 @@ def login():
                 """
                 SELECT id, usuario, rol
                 FROM usuarios
-                WHERE usuario = %s
+                WHERE REPLACE(LOWER(usuario), ' ', '') = %s
                   AND password = %s
                   AND rol = ANY(%s)
                 """,
